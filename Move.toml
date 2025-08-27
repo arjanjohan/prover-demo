@@ -1,0 +1,16 @@
+[package]
+name = "prover-demo"
+version = "1.0.0"
+authors = []
+
+[addresses]
+prover_demo = "0x234234"
+
+[dev-addresses]
+
+[dependencies.AptosFramework]
+git = "https://github.com/aptos-labs/aptos-framework.git"
+rev = "mainnet"
+subdir = "aptos-framework"
+
+[dev-dependencies]
