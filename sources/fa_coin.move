@@ -163,4 +163,18 @@ module prover_demo::fa_coin {
         let creator_address = signer::address_of(creator);
         mint(aaron, creator_address, 100);
     }
+
+    #[test_only]
+    public entry fun mint_for_test(to: address, amount: u64) acquires ManagedFungibleAsset {
+        let asset = get_metadata();
+        let managed_fungible_asset = borrow_global<ManagedFungibleAsset>(object::object_address(&asset));
+        let to_wallet = primary_fungible_store::ensure_primary_store_exists(to, asset);
+        let fa = fungible_asset::mint(&managed_fungible_asset.mint_ref, amount);
+        fungible_asset::deposit_with_ref(&managed_fungible_asset.transfer_ref, to_wallet, fa);
+    }
+
+    #[test_only]
+    public entry fun init_for_test(admin: &signer) {
+        init_module(admin);
+    }
 }

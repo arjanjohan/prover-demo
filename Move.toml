@@ -9,8 +9,8 @@ prover_demo = "0x234234"
 [dev-addresses]
 
 [dependencies.AptosFramework]
-git = "https://github.com/aptos-labs/aptos-framework.git"
-rev = "mainnet"
-subdir = "aptos-framework"
+git = "https://github.com/aptos-labs/aptos-core.git"
+rev = "aptos-release-v1.25"
+subdir = "aptos-move/framework/aptos-framework"
 
 [dev-dependencies]

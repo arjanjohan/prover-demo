@@ -1,2 +1,6 @@
 .aptos/
 build/
+
+# test related files
+.coverage_map.mvcov
+report.txt
